@@ -56,6 +56,7 @@ to verify the generated expectations.
   // XFAIL: *                 Mark the test as expected to fail.
 
   // REQUIRES: llvm           Skip the test unless a requirement is satisfied.
+                              Built-in features: llvm, posix.
 
 Substitutions in RUN lines
 ---------------------------
@@ -1387,6 +1388,8 @@ def main(argv: list[str] | None = None) -> int:
             available_features.add("llvm")
     except (OSError, subprocess.SubprocessError):
         pass
+    if os.name == "posix":
+        available_features.add("posix")
 
     # Each named substitution also registers KEY as an available feature so tests can
     # guard themselves with `// REQUIRES: KEY` and be skipped gracefully when absent.
